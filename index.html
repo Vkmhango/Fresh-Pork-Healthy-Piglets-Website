@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREVO Farm Fresh | Fresh Quality Pork & Healthy Piglets in Lilongwe</title>
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+<body class="bg-cream text-forest font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- ===================== STICKY NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <a href="#home" onclick="switchView('home')" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-full bg-forest text-cream-warm flex items-center justify-center border-2 border-cream-warm shadow-sm group-hover:scale-105 transition">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif font-extrabold text-xl tracking-tight text-forest">CREVO</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-widest text-terracotta">Farm Fresh Pork and Healthy Piglets</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-forest/80">
+        <a href="#home" onclick="switchView('home')" class="hover:text-terracotta transition nav-link" data-nav="home">Home</a>
+        <a href="#fresh-pork" onclick="switchView('home', 'fresh-pork')" class="hover:text-terracotta transition">Fresh Pork</a>
+        <a href="#healthy-piglets" onclick="switchView('home', 'healthy-piglets')" class="hover:text-terracotta transition">Healthy Piglets</a>
+        <a href="#delivery" onclick="switchView('home', 'delivery')" class="hover:text-terracotta transition">Delivery</a>
+        <button onclick="switchView('order')" class="hover:text-terracotta transition text-forest font-bold flex items-center gap-1.5 nav-link" data-nav="order">
+          <i data-lucide="clipboard-check" class="w-4 h-4 text-terracotta"></i>
+          Order Page
+        </button>
+      </nav>
+
+      <!-- Actions: Search, Cart, Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Search Trigger -->
+        <button onclick="toggleSearchModal()" aria-label="Search products" class="p-2.5 rounded-full hover:bg-cream text-forest transition">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Cart Drawer Trigger -->
+        <button onclick="toggleCartDrawer()" aria-label="Open shopping cart" class="relative p-2.5 rounded-full bg-forest text-white hover:bg-forest-light transition flex items-center gap-2 sm:px-4">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="hidden sm:inline text-sm font-semibold">Your Cart</span>
+          <span id="cart-count-badge" class="absolute -top-1 -right-1 sm:static sm:ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Toggle menu" class="md:hidden p-2.5 rounded-full hover:bg-cream text-forest">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-forest/10 px-4 py-4 space-y-2 shadow-lg">
+      <a href="#home" onclick="switchView('home'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-semibold text-forest">Home</a>
+      <a href="#fresh-pork" onclick="switchView('home', 'fresh-pork'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-semibold text-forest">Fresh Pork</a>
+      <a href="#healthy-piglets" onclick="switchView('home', 'healthy-piglets'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-semibold text-forest">Healthy Piglets</a>
+      <a href="#delivery" onclick="switchView('home', 'delivery'); toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-semibold text-forest">Delivery</a>
+      <button onclick="switchView('order'); toggleMobileMenu()" class="w-full text-left py-2.5 px-3 rounded-xl bg-terracotta-soft text-terracotta font-bold flex items-center gap-2">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i> Go to Order Page
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN STOREFRONT VIEW ===================== -->
+  <main id="home-view">
+
+    <!-- ===================== HERO SECTION (PigPro Aesthetic) ===================== -->
+    <section id="home" class="pt-6 pb-10 sm:pt-10 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="hero-curve bg-[#F7E89E] p-6 sm:p-10 lg:p-14 shadow-soft border border-forest/5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+          
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <h1 class="font-serif font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] text-forest">
+              Fresh Quality Pork &amp; <span class="italic text-terracotta">Healthy Piglets</span> in Lilongwe
+            </h1>
+
+            <p class="text-forest/80 text-base sm:text-lg leading-relaxed max-w-xl font-medium">
+              Clean, farm-fresh pork for homes, braais, and restaurants — plus healthy, vaccinated piglets for farmers. Fast delivery and pickup across Lilongwe.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="javascript:void(0)" onclick="openWhatsAppGeneral('Fresh Pork')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm sm:text-base shadow-lg shadow-terracotta/25 transition transform hover:-translate-y-0.5">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Order Fresh Pork on WhatsApp
+              </a>
+              <button onclick="scrollToSection('fresh-pork')" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/90 hover:bg-white text-forest border border-forest/20 font-bold text-sm sm:text-base transition">
+                View Catalog / Cart
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Social / Quick Contact Row -->
+            
+          </div>
+
+          <!-- Hero Right Visual (Circular Forest Backdrop like PigPro) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end relative">
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+              <!-- Forest Green Circle -->
+              <div class="w-full h-full rounded-full bg-forest shadow-2xl overflow-hidden border-[8px] border-cream/80 relative">
+                <img 
+                  src="imgs/butchering-pig-cuts-guide.webp" 
+                  alt="Healthy farm-raised pigs and piglets in Lilongwe"
+
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Floating Price Pill -->
+              <div class="absolute top-3 -right-2 bg-terracotta text-white rounded-full px-4 py-2 shadow-lg text-xs font-bold">
+                From MWK 8,500/kg
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===================== TRUST STRIP (Below Hero) ===================== -->
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-forest/10 shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-forest/10 text-forest flex items-center justify-center shrink-0">
+            <i data-lucide="syringe" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-forest">Healthy Vaccinated Stock</h3>
+            <p class="text-xs text-forest/65 mt-0.5 leading-relaxed">Dewormed, iron-injected &amp; raised for strong growth.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-forest/10 shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="banknote" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-forest">Fair Local Pricing (MWK)</h3>
+            <p class="text-xs text-forest/65 mt-0.5 leading-relaxed">Direct-from-farm rates in Malawian Kwacha with zero middlemen.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-forest/10 shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-forest/10 text-forest flex items-center justify-center shrink-0">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-forest">Fast Lilongwe Delivery</h3>
+            <p class="text-xs text-forest/65 mt-0.5 leading-relaxed">Areas 3, 9, 10, 12, 18, 43, 47, Old Town &amp; Kanengo.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-forest/10 shadow-card flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-forest">Vet-Inspected &amp; Clean</h3>
+            <p class="text-xs text-forest/65 mt-0.5 leading-relaxed">Strict hygiene, cold-chain handling &amp; clear documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 1: FRESH PORK ===================== -->
+    <section id="fresh-pork" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-forest mt-1">Fresh Pork</h2>
+          <p class="text-forest/75 mt-2 max-w-2xl">Hygienically processed, farm-fresh pork available per kg, half carcass, or whole pig — ideal for homes, braais, restaurants, weddings, and butchers.</p>
+        </div>
+        <button onclick="openWhatsAppGeneral('Fresh Pork')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest hover:bg-forest-light text-white font-bold text-sm transition shrink-0">
+          <i data-lucide="message-circle" class="w-4 h-4 text-whatsapp"></i>
+          Order Fresh Pork on WhatsApp
+        </button>
+      </div>
+
+      <!-- Fresh Pork Product Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1: Retail Cuts (per kg) -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-forest/10 shadow-card hover:shadow-soft transition flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-cream">
+            <img 
+              src="imgs/Retail_cuts.webp" 
+              alt="Fresh Pork Retail Cuts per kg"
+
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest text-cream-warm text-xs font-bold">Popular</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-serif font-bold text-2xl text-forest">Retail Cuts (per kg)</h3>
+            <p class="text-sm text-forest/70 mt-1.5 leading-relaxed">Retail cuts sold per kg, neatly packed for your kitchen, braai or restaurant.</p>
+            
+            <!-- Cut Selector -->
+            <div class="mt-4">
+              <label for="cut-selector" class="block text-xs font-bold text-forest uppercase tracking-wide mb-1.5">Select Cut</label>
+              <select id="cut-selector" onchange="updateCutPrice()" class="w-full rounded-xl border border-forest/20 bg-cream/60 px-3.5 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:ring-2 focus:ring-terracotta">
+                <option value="Pork Chops" data-price="9500">Pork Chops — MWK 9,500/kg</option>
+                <option value="Belly / Ribs" data-price="10000">Belly / Ribs — MWK 10,000/kg</option>
+                <option value="Pork Shoulder" data-price="8800">Pork Shoulder — MWK 8,800/kg</option>
+                <option value="Mince / Sausages" data-price="8500">Mince / Sausages — MWK 8,500/kg</option>
+              </select>
+            </div>
+
+            <!-- Price & Quantity -->
+            <div class="mt-5 pt-4 border-t border-forest/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-forest/60 block">Unit Price</span>
+                <span id="cut-price-display" class="text-xl font-extrabold text-forest">MWK 9,500<span class="text-xs font-semibold text-forest/60">/kg</span></span>
+              </div>
+              <div class="flex items-center gap-2 bg-cream rounded-xl p-1 border border-forest/10">
+                <button type="button" onclick="adjustLocalQty('cut-qty', -1)" class="w-8 h-8 rounded-lg hover:bg-white font-bold text-forest">-</button>
+                <span id="cut-qty" class="w-6 text-center text-sm font-bold">1</span>
+                <button type="button" onclick="adjustLocalQty('cut-qty', 1)" class="w-8 h-8 rounded-lg hover:bg-white font-bold text-forest">+</button>
+              </div>
+            </div>
+
+            <button onclick="addRetailCutToCart()" class="mt-5 w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              Add to Cart
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Half Carcass -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-forest/10 shadow-card hover:shadow-soft transition flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-cream">
+            <img 
+              src="imgs/half_carcass.webp" 
+              alt="Half Pork Carcass for braais and restaurants"
+
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cream-warm text-forest text-xs font-bold">~30–35 kg</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-serif font-bold text-2xl text-forest">Half Carcass</h3>
+            <p class="text-sm text-forest/70 mt-1.5 leading-relaxed">Ideal for braais, large families, and small restaurants. Option to have it cut into your preferred sizes.</p>
+            
+            <ul class="mt-4 space-y-1.5 text-xs font-medium text-forest/80">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-terracotta"></i> Freshly chilled &amp; vet-stamped</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-terracotta"></i> Includes chops, ribs, belly &amp; shoulder</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-terracotta"></i> Free custom butchering included</li>
+            </ul>
+
+            <div class="mt-auto pt-5 border-t border-forest/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-forest/60 block">Estimated Price</span>
+                <span class="text-xl font-extrabold text-forest">MWK 245,000</span>
+              </div>
+              <div class="flex items-center gap-2 bg-cream rounded-xl p-1 border border-forest/10">
+                <button type="button" onclick="adjustLocalQty('half-qty', -1)" class="w-8 h-8 rounded-lg hover:bg-white font-bold text-forest">-</button>
+                <span id="half-qty" class="w-6 text-center text-sm font-bold">1</span>
+                <button type="button" onclick="adjustLocalQty('half-qty', 1)" class="w-8 h-8 rounded-lg hover:bg-white font-bold text-forest">+</button>
+              </div>
+            </div>
+
+            <button onclick="addProductToCart('half-carcass', 'Half Pork Carcass (~30-35kg)', 245000, 'half-qty', 'Fresh Pork', 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=400&q=80')" class="mt-5 w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              Add to Cart
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Whole Pig -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-forest/10 shadow-card hover:shadow-soft transition flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-cream">
+            <img 
+              src="imgs/wholepig.webp" 
+              alt="Whole Pig for weddings, events and butchers"
+
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-terracotta text-white text-xs font-bold">Events &amp; Butchers</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-serif font-bold text-2xl text-forest">Whole Pig</h3>
+            <p class="text-sm text-forest/70 mt-1.5 leading-relaxed">Great for events, weddings and butchers. Dressed clean or live on request.</p>
+            
+            <ul class="mt-4 space-y-1.5 text-xs font-medium text-forest/80">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-terracotta"></i> Approx. 60–75 kg dressed weight</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-terracotta"></i> Best value per kg for bulk buyers</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-terracotta"></i> Scheduled delivery across Lilongwe</li>
+            </ul>
+
+            <div class="mt-auto pt-5 border-t border-forest/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-forest/60 block">Estimated Price</span>
+                <span class="text-xl font-extrabold text-forest">MWK 460,000</span>
+              </div>
+              <div class="flex items-center gap-2 bg-cream rounded-xl p-1 border border-forest/10">
+                <button type="button" onclick="adjustLocalQty('whole-qty', -1)" class="w-8 h-8 rounded-lg hover:bg-white font-bold text-forest">-</button>
+                <span id="whole-qty" class="w-6 text-center text-sm font-bold">1</span>
+                <button type="button" onclick="adjustLocalQty('whole-qty', 1)" class="w-8 h-8 rounded-lg hover:bg-white font-bold text-forest">+</button>
+              </div>
+            </div>
+
+            <button onclick="addProductToCart('whole-pig', 'Whole Pig (~60-75kg)', 460000, 'whole-qty', 'Fresh Pork', 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80')" class="mt-5 w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              Add to Cart
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Dedicated Prominent Section 1 WhatsApp CTA -->
+      <div class="mt-10 bg-terracotta-soft border border-terracotta/20 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <h4 class="font-serif font-bold text-xl text-forest">Need custom braai cuts or bulk restaurant supply?</h4>
+          <p class="text-sm text-forest/75 mt-0.5">Chat directly with our Lilongwe team for same-day pricing and weight confirmation.</p>
+        </div>
+        <button onclick="openWhatsAppGeneral('Fresh Pork')" class="px-6 py-3.5 rounded-xl bg-whatsapp hover:brightness-95 text-forest-dark font-extrabold text-sm flex items-center gap-2 shadow-md transition shrink-0">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Order Fresh Pork on WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 2: HEALTHY PIGLETS ===================== -->
+    <section id="healthy-piglets" class="py-12 sm:py-16 bg-white border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-forest mt-1">Healthy Piglets</h2>
+            <p class="text-forest/75 mt-2 max-w-2xl">Strong weaners and breeding stock (Large White / Landrace crosses), well-fed and vaccinated.</p>
+          </div>
+          <button onclick="openWhatsAppGeneral('Piglets')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm transition shrink-0">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Ask about Piglets on WhatsApp
+          </button>
+        </div>
+
+        <!-- Piglets Cards Grid (PigPro Heritage Card Vibe) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- Strong Weaners -->
+          <article class="bg-cream rounded-3xl overflow-hidden border border-forest/10 shadow-card flex flex-col sm:flex-row">
+            <div class="sm:w-2/5 h-60 sm:h-auto relative overflow-hidden">
+              <img 
+                src="imgs/newborn.jpg" 
+                alt="Strong Weaners Large White Landrace crosses"
+
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest text-cream-warm text-xs font-bold">8–10 Weeks</span>
+            </div>
+            <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif font-bold text-2xl text-forest">Strong Weaners</h3>
+                <p class="text-xs font-bold text-terracotta uppercase tracking-wider mt-1">Large White / Landrace Crosses</p>
+                <p class="text-sm text-forest/75 mt-3 leading-relaxed">Well-fed, iron-injected, dewormed, and vaccinated piglets ready for your farm's fattening or finishing stage.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-forest border border-forest/10">✓ Iron Injected</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-forest border border-forest/10">✓ Dewormed</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-forest border border-forest/10">✓ Vaccinated</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-forest/10">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <span class="text-xs text-forest/60 block">Price per piglet</span>
+                    <span class="text-xl font-extrabold text-forest">MWK 75,000</span>
+                  </div>
+                  <div class="flex items-center gap-2 bg-white rounded-xl p-1 border border-forest/10">
+                    <button type="button" onclick="adjustLocalQty('weaner-qty', -1)" class="w-8 h-8 rounded-lg hover:bg-cream font-bold text-forest">-</button>
+                    <span id="weaner-qty" class="w-6 text-center text-sm font-bold">1</span>
+                    <button type="button" onclick="adjustLocalQty('weaner-qty', 1)" class="w-8 h-8 rounded-lg hover:bg-cream font-bold text-forest">+</button>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="addProductToCart('weaners', 'Strong Weaner (LW/Landrace)', 75000, 'weaner-qty', 'Healthy Piglets', 'https://images.unsplash.com/photo-1583912267550-d974311a9a6e?auto=format&fit=crop&w=400&q=80')" class="flex-1 py-3 rounded-xl bg-forest hover:bg-forest-light text-white font-bold text-sm transition">
+                    Add to Cart
+                  </button>
+                  <button onclick="openWhatsAppGeneral('Strong Weaners')" class="px-4 py-3 rounded-xl bg-white hover:bg-terracotta-soft text-forest border border-forest/20 font-bold text-sm transition">
+                    Inquire
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Breeding Stock -->
+          <article class="bg-cream rounded-3xl overflow-hidden border border-forest/10 shadow-card flex flex-col sm:flex-row">
+            <div class="sm:w-2/5 h-60 sm:h-auto relative overflow-hidden">
+              <img 
+                src="imgs/young-piglet2.webp" 
+                alt="Breeding Stock gilts and young boars"
+
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cream-warm text-forest text-xs font-bold">Top Genetics</span>
+            </div>
+            <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif font-bold text-2xl text-forest">Breeding Stock</h3>
+                <p class="text-xs font-bold text-terracotta uppercase tracking-wider mt-1">Large White / Landrace Crosses</p>
+                <p class="text-sm text-forest/75 mt-3 leading-relaxed">Carefully selected gilts and young boars with strong maternal traits and fast feed-conversion for farm expansion.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-forest border border-forest/10">✓ Selected Gilts</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-forest border border-forest/10">✓ Young Boars</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-forest border border-forest/10">✓ Vet Records</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-forest/10">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <span class="text-xs text-forest/60 block">Starting price</span>
+                    <span class="text-xl font-extrabold text-forest">MWK 145,000</span>
+                  </div>
+                  <div class="flex items-center gap-2 bg-white rounded-xl p-1 border border-forest/10">
+                    <button type="button" onclick="adjustLocalQty('breeding-qty', -1)" class="w-8 h-8 rounded-lg hover:bg-cream font-bold text-forest">-</button>
+                    <span id="breeding-qty" class="w-6 text-center text-sm font-bold">1</span>
+                    <button type="button" onclick="adjustLocalQty('breeding-qty', 1)" class="w-8 h-8 rounded-lg hover:bg-cream font-bold text-forest">+</button>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="addProductToCart('breeding-stock', 'Breeding Stock (Gilt/Boar)', 145000, 'breeding-qty', 'Healthy Piglets', 'https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=400&q=80')" class="flex-1 py-3 rounded-xl bg-forest hover:bg-forest-light text-white font-bold text-sm transition">
+                    Add to Cart
+                  </button>
+                  <button onclick="openWhatsAppGeneral('Breeding Stock')" class="px-4 py-3 rounded-xl bg-white hover:bg-terracotta-soft text-forest border border-forest/20 font-bold text-sm transition">
+                    Inquire
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Dedicated Prominent Section 2 WhatsApp CTA -->
+        <div class="mt-10 text-center">
+          <button onclick="openWhatsAppGeneral('Healthy Piglets')" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-forest hover:bg-forest-light text-cream-warm font-bold text-sm sm:text-base shadow-lg transition">
+            <i data-lucide="message-circle" class="w-5 h-5 text-whatsapp"></i>
+            Ask about Piglets on WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FROM FARM TO DOOR / LIVE TRACKER (GreenBasket Style) ===================== -->
+    <section id="delivery" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-12 max-w-2xl space-y-6">
+          <span class="font-serif italic text-xl text-terracotta">From Our Farm</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-forest leading-tight">To Your Home, Fast &amp; Clean</h2>
+          <p class="text-forest/75 leading-relaxed">
+            Every order is carefully prepared, chilled, and delivered across Lilongwe — or ready for quick farm pickup. You get live WhatsApp updates from confirmation to delivery.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-forest text-cream-warm flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-forest">Same-day / Next-day Lilongwe Delivery</h4>
+                <p class="text-sm text-forest/70 mt-0.5">Covering Area 3, 9, 10, 12, 18, 43, 47, Old Town, City Centre &amp; Kanengo.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-forest text-cream-warm flex items-center justify-center shrink-0">
+                <i data-lucide="snowflake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-forest">Hygiene &amp; Cold-Chain Guaranteed</h4>
+                <p class="text-sm text-forest/70 mt-0.5">Freshly packed pork kept cool in transit so it reaches your braai or kitchen spotless.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-forest text-cream-warm flex items-center justify-center shrink-0">
+                <i data-lucide="message-square" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-forest">Direct WhatsApp Order Updates</h4>
+                <p class="text-sm text-forest/70 mt-0.5">Receive instant confirmation, dispatch timing, and rider contact straight to your phone.</p>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="switchView('order')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-forest hover:bg-forest-light text-white font-bold text-sm transition mt-2">
+            Proceed to Order Page
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        </div>
+    </section>
+
+    
+
+    <!-- ===================== TERRACOTTA CTA BANNER (PigPro Style) ===================== -->
+    <section class="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="bg-terracotta rounded-3xl p-8 sm:p-14 text-center text-white shadow-xl">
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl max-w-xl mx-auto leading-tight">
+          Ready to Order Fresh Pork or Stock Your Farm?
+        </h2>
+        <p class="text-white/90 mt-3 max-w-lg mx-auto text-sm sm:text-base">
+          Contact our Lilongwe sales desk today for same-day pork cuts, whole pigs for events, or healthy vaccinated piglets.
+        </p>
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="tel:+265999000000" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest hover:bg-forest-dark text-white font-bold text-sm transition">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            Call Now
+          </a>
+          <button onclick="openWhatsAppGeneral('General Inquiry')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-cream text-forest font-bold text-sm transition">
+            <i data-lucide="message-circle" class="w-4 h-4 text-whatsapp"></i>
+            Order on WhatsApp
+          </button>
+        </div>
+        <p class="text-xs text-white/75 mt-5">Email: orders@crevocreative.mw • Lilongwe, Malawi</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FULL ORDER / CHECKOUT PAGE VIEW ===================== -->
+  <section id="order-view" class="hidden py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto min-h-[70vh]">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <button onclick="switchView('home')" class="inline-flex items-center gap-1.5 text-sm font-bold text-terracotta hover:underline mb-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Store
+        </button>
+        <h1 class="font-serif font-extrabold text-3xl sm:text-4xl text-forest">Complete Your Order</h1>
+        <p class="text-sm text-forest/70 mt-1">Fill in your Lilongwe delivery or farm pickup details and confirm via WhatsApp.</p>
+      </div>
+    </div>
+
+    <div id="order-form-container" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Checkout Form -->
+      <form id="checkout-form" onsubmit="handleOrderSubmit(event)" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-card space-y-6">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="e.g. Chimwemwe Phiri" class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Phone / WhatsApp Number *</label>
+            <input type="tel" id="cust-phone" required placeholder="e.g. +265 999 123 456" class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <!-- Fulfillment Toggle -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-2">Fulfillment Method</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="fulfillment" value="delivery" checked onchange="updateCheckoutSummary()" class="peer sr-only" />
+              <div class="rounded-xl border-2 border-forest/15 p-3.5 text-center peer-checked:border-forest peer-checked:bg-forest/5 transition">
+                <i data-lucide="truck" class="w-5 h-5 mx-auto text-forest mb-1"></i>
+                <span class="block text-sm font-bold text-forest">Lilongwe Delivery</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="fulfillment" value="pickup" onchange="updateCheckoutSummary()" class="peer sr-only" />
+              <div class="rounded-xl border-2 border-forest/15 p-3.5 text-center peer-checked:border-forest peer-checked:bg-forest/5 transition">
+                <i data-lucide="store" class="w-5 h-5 mx-auto text-forest mb-1"></i>
+                <span class="block text-sm font-bold text-forest">Farm Pickup (Free)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Location & Address -->
+        <div id="delivery-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Lilongwe Area / Location</label>
+            <select id="cust-area" onchange="updateCheckoutSummary()" class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta">
+              <option value="City Centre" data-fee="2500">City Centre (MWK 2,500)</option>
+              <option value="Area 3" data-fee="3000">Area 3 (MWK 3,000)</option>
+              <option value="Area 9" data-fee="3000">Area 9 (MWK 3,000)</option>
+              <option value="Area 10" data-fee="2500">Area 10 (MWK 2,500)</option>
+              <option value="Area 12" data-fee="2500">Area 12 (MWK 2,500)</option>
+              <option value="Area 18" data-fee="3000">Area 18 (MWK 3,000)</option>
+              <option value="Area 43" data-fee="3500">Area 43 (MWK 3,500)</option>
+              <option value="Area 47" data-fee="3500">Area 47 (MWK 3,500)</option>
+              <option value="Old Town" data-fee="3000">Old Town (MWK 3,000)</option>
+              <option value="Kanengo" data-fee="4000">Kanengo (MWK 4,000)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Address / Landmark</label>
+            <input type="text" id="cust-address" placeholder="Plot number, road, or landmark" class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <!-- Date / Time & Payment -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Preferred Date &amp; Time</label>
+            <input type="text" id="cust-datetime" placeholder="e.g. Tomorrow, 10:00 AM" class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Payment Method</label>
+            <select id="cust-payment" class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta">
+              <option value="Airtel Money">Airtel Money</option>
+              <option value="TNM Mpamba">TNM Mpamba</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Order Notes -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-forest mb-1.5">Order Notes (Optional)</label>
+          <textarea id="cust-notes" rows="3" placeholder="Preferred cut thickness for braai, wedding event date, or piglet vaccination records needed..." class="w-full rounded-xl border border-forest/20 bg-cream/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl bg-whatsapp hover:brightness-95 text-forest-dark font-extrabold text-base shadow-lg flex items-center justify-center gap-2 transition">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Place Order &amp; Send on WhatsApp
+        </button>
+      </form>
+
+      <!-- Live Order Summary -->
+      <aside class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-card sticky top-28">
+          <h2 class="font-serif font-bold text-2xl text-forest mb-4">Order Summary</h2>
+          <div id="checkout-items-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-forest/10 space-y-2.5 text-sm">
+            <div class="flex justify-between text-forest/75">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal" class="font-bold text-forest">MWK 0</span>
+            </div>
+            <div class="flex justify-between text-forest/75">
+              <span>Delivery Fee</span>
+              <span id="checkout-delivery-fee" class="font-bold text-forest">MWK 2,500</span>
+            </div>
+            <div class="flex justify-between text-lg font-extrabold text-forest pt-3 border-t border-forest/10">
+              <span>Total</span>
+              <span id="checkout-total" class="text-terracotta">MWK 0</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Order Confirmation Screen (Hidden initially) -->
+    <div id="order-confirmation" class="hidden max-w-xl mx-auto bg-white rounded-3xl p-8 sm:p-10 text-center border border-forest/10 shadow-soft">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+      </div>
+      <h2 class="font-serif font-extrabold text-3xl text-forest">Order Ready!</h2>
+      <p class="text-sm text-forest/70 mt-2">Your order reference number is:</p>
+      <div id="order-ref-number" class="inline-block mt-3 px-5 py-2 rounded-full bg-cream-warm text-forest font-extrabold text-lg tracking-wider">CRV-2026-0000</div>
+      <p class="text-sm text-forest/75 mt-4 leading-relaxed">
+        We've prepared your formatted order message for WhatsApp. Click the button below if WhatsApp did not open automatically.
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <a id="confirm-whatsapp-link" href="#" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl bg-whatsapp hover:brightness-95 text-forest-dark font-bold text-sm inline-flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Open WhatsApp Order
+        </a>
+        <button onclick="resetAfterOrder()" class="px-6 py-3.5 rounded-xl bg-forest text-white font-bold text-sm">
+          Back to Store
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER (PigPro Cream Style) ===================== -->
+  <footer class="bg-white border-t border-forest/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+        
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest text-cream-warm flex items-center justify-center">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block font-serif font-extrabold text-xl text-forest">CREVO Farm Fresh</span>
+              <span class="block text-[11px] font-semibold text-terracotta">Website by CREVO creative &amp; Digital Solutions</span>
+            </div>
+          </div>
+          <p class="text-sm text-forest/70 max-w-md leading-relaxed">
+            Delivering clean, farm-fresh pork for homes, braais, and restaurants — plus healthy, vaccinated piglets for farmers across Lilongwe, Malawi.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest text-forest mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-forest/75">
+            <li><a href="#home" onclick="switchView('home')" class="hover:text-terracotta">Home</a></li>
+            <li><a href="#fresh-pork" onclick="switchView('home', 'fresh-pork')" class="hover:text-terracotta">Fresh Pork</a></li>
+            <li><a href="#healthy-piglets" onclick="switchView('home', 'healthy-piglets')" class="hover:text-terracotta">Healthy Piglets</a></li>
+            <li><button onclick="switchView('order')" class="hover:text-terracotta">Order / Checkout Page</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest text-forest mb-4">Lilongwe Contact</h4>
+          <ul class="space-y-2.5 text-sm text-forest/75">
+            <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i> Lilongwe, Malawi</li>
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-terracotta"></i> <span class="phone-text">+265 999 000 000</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-terracotta"></i> Mon–Sat: 7:00 AM – 6:00 PM</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-forest/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-forest/65">
+        <p>© 2026 CREVO Farm Fresh. Website by CREVO creative &amp; Digital Solutions.</p>
+        <p>Fresh Quality Pork &amp; Healthy Piglets • Lilongwe, Malawi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SLIDE-OUT CART DRAWER ===================== -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer()" class="hidden fixed inset-0 bg-forest-dark/50 backdrop-blur-sm z-50"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-white border-b border-forest/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-terracotta"></i>
+        <h3 class="font-serif font-bold text-xl text-forest">Your Cart</h3>
+      </div>
+      <button onclick="toggleCartDrawer()" aria-label="Close cart" class="p-2 rounded-full hover:bg-cream text-forest">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="p-5 bg-white border-t border-forest/10 space-y-4">
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-forest/65 mb-1">Estimate Delivery (Lilongwe Area)</label>
+        <select id="drawer-area" onchange="syncAreaFromDrawer()" class="w-full rounded-xl border border-forest/15 bg-cream/60 px-3 py-2 text-xs font-semibold text-forest">
+          <option value="City Centre" data-fee="2500">City Centre — MWK 2,500</option>
+          <option value="Area 3" data-fee="3000">Area 3 — MWK 3,000</option>
+          <option value="Area 9" data-fee="3000">Area 9 — MWK 3,000</option>
+          <option value="Area 10" data-fee="2500">Area 10 — MWK 2,500</option>
+          <option value="Area 12" data-fee="2500">Area 12 — MWK 2,500</option>
+          <option value="Area 18" data-fee="3000">Area 18 — MWK 3,000</option>
+          <option value="Area 43" data-fee="3500">Area 43 — MWK 3,500</option>
+          <option value="Area 47" data-fee="3500">Area 47 — MWK 3,500</option>
+          <option value="Old Town" data-fee="3000">Old Town — MWK 3,000</option>
+          <option value="Kanengo" data-fee="4000">Kanengo — MWK 4,000</option>
+        </select>
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-forest/75">
+          <span>Subtotal</span>
+          <span id="drawer-subtotal" class="font-bold text-forest">MWK 0</span>
+        </div>
+        <div class="flex justify-between text-forest/75">
+          <span>Est. Delivery</span>
+          <span id="drawer-delivery" class="font-bold text-forest">MWK 2,500</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5">
+        <button onclick="toggleCartDrawer(); switchView('order')" class="w-full py-3.5 rounded-xl bg-forest hover:bg-forest-light text-white font-bold text-sm transition">
+          Proceed to Order Page
+        </button>
+        <button onclick="orderCartViaWhatsApp()" class="w-full py-3.5 rounded-xl bg-whatsapp hover:brightness-95 text-forest-dark font-bold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== SEARCH MODAL ===================== -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 bg-forest-dark/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="p-4 flex items-center gap-3 border-b border-forest/10">
+        <i data-lucide="search" class="w-5 h-5 text-forest/50"></i>
+        <input type="text" id="search-input" oninput="filterSearchResults()" placeholder="Search pork cuts, whole pig, weaners..." class="flex-1 text-sm font-medium focus:outline-none text-forest" />
+        <button onclick="toggleSearchModal()" class="p-1.5 rounded-lg hover:bg-cream"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="search-results" class="p-3 max-h-72 overflow-y-auto space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- ===================== FLOATING WHATSAPP ORDER BUTTON ===================== -->
+  <button onclick="openWhatsAppGeneral('Quick Order')" aria-label="Order on WhatsApp" class="fixed bottom-5 right-5 z-40 badge-pulse bg-whatsapp hover:brightness-95 text-forest-dark rounded-full px-4 py-3.5 shadow-2xl flex items-center gap-2.5 font-extrabold text-sm transition transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="hidden sm:inline">Order on WhatsApp</span>
+  </button>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-forest text-white px-5 py-3 rounded-full text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-cream-warm"></i>
+    <span id="toast-msg">Added to cart!</span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script src="script.js"></script>
+</body>
+</html>
